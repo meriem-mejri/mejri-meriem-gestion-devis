@@ -1,0 +1,18 @@
+# Système
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Fichiers temporaires Office
+~$*
+*.tmp
+
+# Outils et éditeurs
+.vscode/
+.idea/
+.claude/
+
+# Secrets : ne jamais versionner d'identifiants
+.env
+*.pfx
+*.key

@@ -1,0 +1,161 @@
+# Gestion des devis avec validation des remises
+
+Projet individuel du module **ERP (IGL5)**, réalisé par **Meriem Mejri**.
+
+> **Projet en cours.** Le flux d'approbation F01 est terminé et testé. Voir [État d'avancement](#état-davancement).
+
+## Sommaire
+
+- [Présentation du projet](#présentation-du-projet)
+- [Architecture de la solution](#architecture-de-la-solution)
+- [État d'avancement](#état-davancement)
+- [Installation et import](#installation-et-import)
+- [Comptes et rôles de démonstration](#comptes-et-rôles-de-démonstration)
+- [Captures d'écran](#captures-décran)
+- [Structure du dépôt](#structure-du-dépôt)
+- [Organisation du travail](#organisation-du-travail)
+- [Ressources externes](#ressources-externes)
+
+## Présentation du projet
+
+Un commercial prépare un devis et peut accorder une remise au client. Au-delà d'un certain taux, cette remise doit être validée par le responsable commercial avant l'envoi du devis.
+
+**Règles de gestion**
+
+- Remise **inférieure ou égale à 10 %** : aucune validation n'est requise.
+- Remise **supérieure à 10 %** : le responsable commercial approuve ou refuse, avec un commentaire.
+- En cas de refus, le commercial corrige le devis et le soumet de nouveau.
+- Une fois accepté par le client, le devis devient une commande.
+
+**Cas de démonstration** : 10 ordinateurs portables à 1 000 TND l'unité, avec une remise de 15 %, soit un total de 8 500 TND. Toutes les données sont fictives.
+
+**Statuts d'approbation** : Brouillon, Soumis, En cours, Approuvé, Refusé, Validation non requise.
+
+## Architecture de la solution
+
+```mermaid
+flowchart LR
+    C([Commercial])
+    R([Responsable commercial])
+
+    subgraph D365["Dynamics 365 Sales"]
+        SH["Sales Hub<br/>Formulaire de devis"]
+    end
+
+    subgraph PA["Power Apps"]
+        APP["Application model-driven<br/>(à venir)"]
+    end
+
+    subgraph DV["Dataverse"]
+        Q[("Table Quote<br/>+ 3 colonnes d'approbation")]
+    end
+
+    subgraph FL["Power Automate"]
+        F01["F01<br/>Approbation des remises"]
+        F02["F02<br/>Notification du commercial<br/>(à venir)"]
+        F03["F03<br/>Relance quotidienne<br/>(à venir)"]
+    end
+
+    C --> SH
+    C --> APP
+    SH <--> Q
+    APP <--> Q
+    Q -- "statut Soumis" --> F01
+    F01 -- "demande d'approbation" --> R
+    R -- "décision et commentaire" --> F01
+    F01 -- "met à jour le devis" --> Q
+    Q --> F02
+    F02 -- "e-mail" --> C
+    Q --> F03
+    F03 -- "e-mail de relance" --> C
+```
+
+Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que Dynamics 365 et Dataverse suffisent. Les correspondances entre les deux approches sont expliquées dans [nav/README.md](nav/README.md).
+
+## État d'avancement
+
+| Élément | État |
+|---|---|
+| Environnement Sales Trial et solution Dataverse | Terminé |
+| Colonnes d'approbation et formulaire de devis | Terminé |
+| F01 – Approbation des remises, avec gestion des erreurs | Terminé et testé |
+| F02 – Notification du commercial | À faire |
+| F03 – Relance quotidienne après 5 jours sans réponse | À faire |
+| Application model-driven (4 écrans minimum) | À faire |
+| Rôles de sécurité Dataverse | À faire |
+| Cahier des charges, diagrammes et guides | À faire |
+| Rapport et présentation | À faire |
+
+Le détail de chaque étape est consigné dans le [journal du projet](docs/journal-projet.md).
+
+## Installation et import
+
+> La solution exportée sera ajoutée dans [powerapps/](powerapps/). Les étapes ci-dessous seront vérifiées et complétées à ce moment-là.
+
+**Prérequis**
+
+- Un environnement Dataverse où **Dynamics 365 Sales** est installé, car la solution étend la table standard Quote.
+- Une licence Power Automate donnant accès aux **connecteurs Premium** (connecteur Microsoft Dataverse).
+- Les connecteurs **Microsoft Dataverse**, **Approvals** et **Office 365 Outlook**.
+
+**Étapes**
+
+1. Dans [Power Apps](https://make.powerapps.com), sélectionner l'environnement cible.
+2. Ouvrir **Solutions → Import solution** et choisir le fichier `.zip` de la solution.
+3. Créer ou sélectionner les connexions demandées.
+4. Publier les personnalisations.
+5. Ouvrir chaque flux, remplacer les adresses e-mail de test, puis activer le flux.
+
+## Comptes et rôles de démonstration
+
+| Rôle | Responsabilités |
+|---|---|
+| **Commercial** | Crée le devis, saisit la remise, soumet le devis et le corrige en cas de refus. |
+| **Responsable commercial** | Reçoit la demande d'approbation, approuve ou refuse et ajoute un commentaire. |
+| **Administrateur du flux** | Reçoit l'alerte en cas d'échec d'un flux. |
+
+Les rôles sont simulés avec des adresses de test. Aucun mot de passe n'est publié dans ce dépôt.
+
+## Captures d'écran
+
+**Devis approuvé dans Sales Hub**
+
+![Devis approuvé avec la remise soumise et le commentaire du responsable](docs/captures/phase-3/05-sales-hub-devis-approuve.png)
+
+**Flux F01 et sa gestion des erreurs**
+
+![Structure Try et Catch du flux F01](docs/captures/phase-4/03-structure-try-catch.png)
+
+| Phase | Contenu | Captures |
+|---|---|---|
+| 0 | Environnement et solution | [phase-0](docs/captures/phase-0/) |
+| 1 | Client et devis fictifs | [phase-1](docs/captures/phase-1/) |
+| 2 | Colonnes d'approbation et formulaire | [phase-2](docs/captures/phase-2/) |
+| 3 | Flux F01 et tests | [phase-3](docs/captures/phase-3/) |
+| 4 | Gestion des erreurs et variable de seuil | [phase-4](docs/captures/phase-4/) |
+
+## Structure du dépôt
+
+```text
+├── README.md
+├── docs/            Journal, cahier des charges, diagrammes, guides, captures
+├── nav/             Choix de Dynamics 365 et Dataverse à la place de NAV
+├── powerapps/       Solution exportée et application model-driven
+├── powerautomate/   Description et export des flux
+├── rapport/         Rapport final (PDF)
+└── presentation/    Support de soutenance
+```
+
+## Organisation du travail
+
+- Le suivi se fait dans GitHub Projects : **Suivi du projet - Gestion des devis**.
+- Chaque tâche correspond à une issue, avec une description et une date limite.
+- Chaque fonctionnalité est développée sur sa propre branche, puis fusionnée dans `main`.
+- Les phases 0 à 4 ont été réalisées du 10 au 12 décembre 2026, avant la création du dépôt. Elles ont été versionnées le 12 décembre 2026.
+
+## Ressources externes
+
+- [Microsoft Learn – Connecteur Microsoft Dataverse](https://learn.microsoft.com/connectors/commondataserviceforapps/)
+- [Microsoft Learn – Approbations dans Power Automate](https://learn.microsoft.com/power-automate/get-started-approvals)
+- [Microsoft Learn – Table Quote](https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/quote)
+- Assistance à la rédaction et à l'organisation du dépôt : Claude (Anthropic)
