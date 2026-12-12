@@ -223,3 +223,77 @@ Le projet utilise des adresses de test pour simuler les deux rôles :
 ### Prochaine étape
 
 Créer le flux **F02 - Notification du commercial** qui informe le commercial de la décision (Approuvé ou Refusé).
+
+## 12 décembre 2026 — Organisation GitHub, Kanban et documents d’analyse
+
+### Travail réalisé
+
+**Dépôt GitHub**
+
+- Création du dépôt privé **mejri-meriem-gestion-devis** sur mon compte GitHub, en attendant l’invitation à l’organisation **ERP-IGL5**.
+- Mise en place de la structure demandée et rédaction du fichier README.
+- Versionnement des phases 0 à 4 dans des commits distincts, avec des branches pour les champs d’approbation et le flux F01.
+
+**Suivi du projet**
+
+- Création du tableau **Suivi du projet - Gestion des devis** dans GitHub Projects, avec les colonnes **Backlog**, **À faire**, **En cours**, **En revue** et **Terminé**.
+- Création de 13 issues avec une description et une date limite.
+- Fermeture des deux tâches déjà réalisées : le paramétrage de Dynamics 365 et Dataverse, et le flux F01.
+
+**Documents d’analyse**
+
+- Ajout de l’[analyse des besoins](analyse-des-besoins.md), du [cahier des charges](cahier-des-charges.md) et de la [modélisation](modelisation.md), rédigés avec l’assistance de Claude.
+- Ouverture puis fusion de la première pull request du projet (n° 14), associée aux issues 3, 4 et 5.
+
+### Point à corriger
+
+Le champ **Approval Status** est modifiable sur le formulaire. Un commercial peut donc choisir **Approuvé** sans passer par le responsable. Cette correction est prévue avec les rôles de sécurité (exigence EF10 du cahier des charges).
+
+### Captures
+
+- [01 — Kanban avec les 13 tâches à faire](captures/github/01-kanban-debut.png)
+- [02 — Kanban avec F02 en cours et deux tâches terminées](captures/github/02-kanban-en-cours.png)
+
+### Prochaine étape
+
+Créer le flux **F02 - Notification du commercial**, puis le tester avec un devis approuvé et un devis refusé.
+
+## 12 et 13 décembre 2026 — Phase 5 · Flux de notification F02
+
+### Travail réalisé
+
+J’ai créé le flux **F02 - Notification du commercial** dans la solution du projet. Il informe le commercial par e-mail dès que le responsable a pris sa décision.
+
+- **Déclencheur** : modification d’un devis dont le statut d’approbation devient **Approuvé** ou **Refusé**.
+- **LireDevis** : lecture du devis concerné.
+- **LireCommercial** : lecture du propriétaire du devis dans la table **Users**, pour obtenir son adresse e-mail.
+- **Condition** : choix du message selon la décision, enregistré dans la variable **varMessage**.
+- **Envoi de l’e-mail** : message, remise soumise et commentaire du responsable.
+- **Try et Catch** : même gestion des erreurs que dans F01, avec le code **F02_ECHEC**.
+
+### Tests vérifiés
+
+| Cas | Résultat |
+|---|---|
+| **Devis démo - 10 ordinateurs**, approuvé | Branche **True** exécutée et e-mail d’approbation reçu |
+| **Devis test - Refus 15 %**, refusé | Branche **False** exécutée et e-mail de refus reçu |
+| Identifiant du commercial volontairement invalide | Try en erreur, Catch exécuté, e-mail d’échec reçu et exécution au statut **Failed** |
+
+Dans les deux premiers cas, l’e-mail contient la remise soumise de **15 %** et le commentaire du responsable. Catch est ignoré.
+
+Pour le test d’échec, j’ai remplacé temporairement l’identifiant de **LireCommercial** par `00000000-0000-0000-0000-000000000000`. Dataverse a renvoyé l’erreur *Entity 'systemuser' […] Does Not Exist*. Aucun e-mail de décision n’a été envoyé. J’ai ensuite rétabli l’identifiant du propriétaire du devis et enregistré le flux.
+
+### Captures
+
+- [01 — Déclencheur filtré sur Approuvé et Refusé](captures/phase-5/01-declencheur-f02.png)
+- [02 — Structure complète du flux](captures/phase-5/02-structure-f02.png)
+- [03 — Exécution pour un devis approuvé](captures/phase-5/03-execution-approuve.png)
+- [04 — E-mail d’approbation](captures/phase-5/04-email-approuve.png)
+- [05 — Exécution pour un devis refusé](captures/phase-5/05-execution-refuse.png)
+- [06 — E-mail de refus](captures/phase-5/06-email-refuse.png)
+- [07 — Échec traité par Catch](captures/phase-5/07-execution-echec-catch.png)
+- [08 — E-mail de notification d’échec](captures/phase-5/08-email-echec.png)
+
+### Prochaine étape
+
+Créer le flux planifié **F03 - Relance quotidienne** pour les devis sans réponse après 5 jours.

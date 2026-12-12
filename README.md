@@ -2,7 +2,7 @@
 
 Projet individuel du module **ERP (IGL5)**, réalisé par **Meriem Mejri**.
 
-> **Projet en cours.** Le flux d'approbation F01 est terminé et testé. Voir [État d'avancement](#état-davancement).
+> **Projet en cours.** Les flux F01 (approbation) et F02 (notification) sont terminés et testés. Voir [État d'avancement](#état-davancement).
 
 ## Sommaire
 
@@ -52,7 +52,7 @@ flowchart LR
 
     subgraph FL["Power Automate"]
         F01["F01<br/>Approbation des remises"]
-        F02["F02<br/>Notification du commercial<br/>(à venir)"]
+        F02["F02<br/>Notification du commercial"]
         F03["F03<br/>Relance quotidienne<br/>(à venir)"]
     end
 
@@ -79,11 +79,12 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que Dynamic
 | Environnement Sales Trial et solution Dataverse | Terminé |
 | Colonnes d'approbation et formulaire de devis | Terminé |
 | F01 – Approbation des remises, avec gestion des erreurs | Terminé et testé |
-| F02 – Notification du commercial | À faire |
+| F02 – Notification du commercial, avec gestion des erreurs | Terminé et testé |
 | F03 – Relance quotidienne après 5 jours sans réponse | À faire |
 | Application model-driven (4 écrans minimum) | À faire |
 | Rôles de sécurité Dataverse | À faire |
-| Cahier des charges, diagrammes et guides | À faire |
+| Analyse des besoins, cahier des charges et diagrammes | Terminé |
+| Guide utilisateur et documentation technique | À faire |
 | Rapport et présentation | À faire |
 
 Le détail de chaque étape est consigné dans le [journal du projet](docs/journal-projet.md).
@@ -133,6 +134,7 @@ Les rôles sont simulés avec des adresses de test. Aucun mot de passe n'est pub
 | 2 | Colonnes d'approbation et formulaire | [phase-2](docs/captures/phase-2/) |
 | 3 | Flux F01 et tests | [phase-3](docs/captures/phase-3/) |
 | 4 | Gestion des erreurs et variable de seuil | [phase-4](docs/captures/phase-4/) |
+| 5 | Flux F02 et tests | [phase-5](docs/captures/phase-5/) |
 
 ## Structure du dépôt
 

@@ -9,7 +9,7 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que NAV n'e
 | Configuration | Solution **Gestion des devis - Validation des remises** | Terminé |
 | Objets personnalisés | Trois colonnes ajoutées à la table Quote, formulaire modifié, application model-driven | En cours |
 | Rôles et permissions | Rôles de sécurité Dataverse | À faire |
-| Web Services (OData ou SOAP) | Connecteur Microsoft Dataverse, utilisé par Power Automate | Terminé pour F01 |
+| Web Services (OData ou SOAP) | Connecteur Microsoft Dataverse, utilisé par Power Automate | Terminé pour F01 et F02 |
 | État (Report) | À définir | À faire |
 
 ## Colonnes ajoutées à la table Quote
