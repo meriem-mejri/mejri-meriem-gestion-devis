@@ -223,3 +223,37 @@ Le projet utilise des adresses de test pour simuler les deux rôles :
 ### Prochaine étape
 
 Créer le flux **F02 - Notification du commercial** qui informe le commercial de la décision (Approuvé ou Refusé).
+
+## 12 décembre 2026 — Organisation GitHub, Kanban et documents d’analyse
+
+### Travail réalisé
+
+**Dépôt GitHub**
+
+- Création du dépôt privé **mejri-meriem-gestion-devis** sur mon compte GitHub, en attendant l’invitation à l’organisation **ERP-IGL5**.
+- Mise en place de la structure demandée et rédaction du fichier README.
+- Versionnement des phases 0 à 4 dans des commits distincts, avec des branches pour les champs d’approbation et le flux F01.
+
+**Suivi du projet**
+
+- Création du tableau **Suivi du projet - Gestion des devis** dans GitHub Projects, avec les colonnes **Backlog**, **À faire**, **En cours**, **En revue** et **Terminé**.
+- Création de 13 issues avec une description et une date limite.
+- Fermeture des deux tâches déjà réalisées : le paramétrage de Dynamics 365 et Dataverse, et le flux F01.
+
+**Documents d’analyse**
+
+- Ajout de l’[analyse des besoins](analyse-des-besoins.md), du [cahier des charges](cahier-des-charges.md) et de la [modélisation](modelisation.md), rédigés avec l’assistance de Claude.
+- Ouverture puis fusion de la première pull request du projet (n° 14), associée aux issues 3, 4 et 5.
+
+### Point à corriger
+
+Le champ **Approval Status** est modifiable sur le formulaire. Un commercial peut donc choisir **Approuvé** sans passer par le responsable. Cette correction est prévue avec les rôles de sécurité (exigence EF10 du cahier des charges).
+
+### Captures
+
+- [01 — Kanban avec les 13 tâches à faire](captures/github/01-kanban-debut.png)
+- [02 — Kanban avec F02 en cours et deux tâches terminées](captures/github/02-kanban-en-cours.png)
+
+### Prochaine étape
+
+Créer le flux **F02 - Notification du commercial**, puis le tester avec un devis approuvé et un devis refusé.
