@@ -257,3 +257,43 @@ Le champ **Approval Status** est modifiable sur le formulaire. Un commercial peu
 ### Prochaine étape
 
 Créer le flux **F02 - Notification du commercial**, puis le tester avec un devis approuvé et un devis refusé.
+
+## 12 et 13 décembre 2026 — Phase 5 · Flux de notification F02
+
+### Travail réalisé
+
+J’ai créé le flux **F02 - Notification du commercial** dans la solution du projet. Il informe le commercial par e-mail dès que le responsable a pris sa décision.
+
+- **Déclencheur** : modification d’un devis dont le statut d’approbation devient **Approuvé** ou **Refusé**.
+- **LireDevis** : lecture du devis concerné.
+- **LireCommercial** : lecture du propriétaire du devis dans la table **Users**, pour obtenir son adresse e-mail.
+- **Condition** : choix du message selon la décision, enregistré dans la variable **varMessage**.
+- **Envoi de l’e-mail** : message, remise soumise et commentaire du responsable.
+- **Try et Catch** : même gestion des erreurs que dans F01, avec le code **F02_ECHEC**.
+
+### Tests vérifiés
+
+| Cas | Résultat |
+|---|---|
+| **Devis démo - 10 ordinateurs**, approuvé | Branche **True** exécutée et e-mail d’approbation reçu |
+| **Devis test - Refus 15 %**, refusé | Branche **False** exécutée et e-mail de refus reçu |
+| Identifiant du commercial volontairement invalide | Try en erreur, Catch exécuté, e-mail d’échec reçu et exécution au statut **Failed** |
+
+Dans les deux premiers cas, l’e-mail contient la remise soumise de **15 %** et le commentaire du responsable. Catch est ignoré.
+
+Pour le test d’échec, j’ai remplacé temporairement l’identifiant de **LireCommercial** par `00000000-0000-0000-0000-000000000000`. Dataverse a renvoyé l’erreur *Entity 'systemuser' […] Does Not Exist*. Aucun e-mail de décision n’a été envoyé. J’ai ensuite rétabli l’identifiant du propriétaire du devis et enregistré le flux.
+
+### Captures
+
+- [01 — Déclencheur filtré sur Approuvé et Refusé](captures/phase-5/01-declencheur-f02.png)
+- [02 — Structure complète du flux](captures/phase-5/02-structure-f02.png)
+- [03 — Exécution pour un devis approuvé](captures/phase-5/03-execution-approuve.png)
+- [04 — E-mail d’approbation](captures/phase-5/04-email-approuve.png)
+- [05 — Exécution pour un devis refusé](captures/phase-5/05-execution-refuse.png)
+- [06 — E-mail de refus](captures/phase-5/06-email-refuse.png)
+- [07 — Échec traité par Catch](captures/phase-5/07-execution-echec-catch.png)
+- [08 — E-mail de notification d’échec](captures/phase-5/08-email-echec.png)
+
+### Prochaine étape
+
+Créer le flux planifié **F03 - Relance quotidienne** pour les devis sans réponse après 5 jours.
