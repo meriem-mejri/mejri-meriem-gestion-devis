@@ -1,6 +1,6 @@
 # Modélisation
 
-Les diagrammes décrivent le processus cible. F03, l'application et les rôles de sécurité sont encore à réaliser.
+Les diagrammes décrivent le processus cible. L'application et les rôles de sécurité sont encore à réaliser.
 
 ## 1. Cas d'utilisation
 
@@ -118,6 +118,7 @@ erDiagram
         choix statut_approbation "ajouté"
         texte commentaire_decision "ajouté"
         decimal remise_soumise "ajouté"
+        date date_envoi "ajouté"
     }
     LIGNE_DEVIS {
         string produit
@@ -134,7 +135,7 @@ erDiagram
 |---|---|---|
 | Compte | Account | Standard |
 | Utilisateur | User | Standard |
-| Devis | Quote | Standard, avec 3 colonnes ajoutées |
+| Devis | Quote | Standard, avec 4 colonnes ajoutées |
 | Ligne de devis | Quote Product | Standard |
 | Commande | Order | Standard |
 
