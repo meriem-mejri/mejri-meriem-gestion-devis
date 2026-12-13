@@ -397,3 +397,69 @@ Le graphique **Devis par statut d’approbation** compte les devis de chaque sta
 ### Prochaine étape
 
 Créer les **rôles de sécurité** du commercial et du responsable commercial, et empêcher le commercial de modifier lui-même la décision.
+
+## 13 décembre 2026 — Phase 8 · Rôles de sécurité
+
+### Travail réalisé
+
+**Deux rôles de sécurité**
+
+| Rôle | Rôle copié | Accès aux devis |
+|---|---|---|
+| **Commercial - Gestion des devis** | Salesperson | Créer, lire, modifier et supprimer ses propres devis |
+| **Responsable commercial - Gestion des devis** | Sales Manager | Lire tous les devis et modifier ceux de son unité |
+
+J’ai copié des rôles standard, car ils contiennent déjà les droits nécessaires à Dynamics 365 Sales. J’ai ensuite limité la lecture des devis du commercial à ses propres devis.
+
+**Soumission du devis et flux F04**
+
+Le commercial pouvait choisir lui-même n’importe quel statut, y compris **Approuvé**. J’ai ajouté la colonne **Soumettre à validation** (`erp_soumettrevalidation`, Oui/Non), affichée sous le libellé **Submit for approval**. Le flux **F04 - Soumission du devis** détecte la valeur **Oui**, passe le devis au statut **Soumis** et remet la colonne à **Non**. Le flux F01 démarre ensuite comme avant.
+
+**Protection de la décision**
+
+- **Approval Status** est maintenant en lecture seule sur le formulaire, comme la remise soumise et le commentaire.
+- La sécurité au niveau des colonnes est activée sur **Statut d’approbation**, **Commentaire de décision** et **Remise soumise (%)**.
+- Le profil **Lecture des décisions - Gestion des devis** autorise la lecture de ces colonnes et interdit leur création et leur modification. Il est attribué à l’équipe par défaut, qui contient tous les utilisateurs. Il fait partie de la solution.
+
+**Accès à l’application**
+
+L’application **Gestion des devis** est partagée avec les deux nouveaux rôles. Auparavant, seuls les administrateurs pouvaient l’ouvrir.
+
+Le champ en lecture seule protège seulement le formulaire. La sécurité des colonnes protège aussi les données en dehors du formulaire.
+
+### Difficulté rencontrée
+
+Lors des premiers essais, **F04** ne démarrait pas, même avec la valeur **Oui** enregistrée. Des mises à jour de Microsoft étaient en cours d’installation dans l’environnement, ce qui est la cause probable. Le flux a démarré après sa réactivation et une nouvelle soumission.
+
+### Tests vérifiés
+
+| Cas | Résultat |
+|---|---|
+| **Devis test - Commande**, 12 % de remise, **Submit for approval** à **Yes** | F04 réussi, statut **Soumis**, puis **En cours** grâce à F01 |
+| Approbation de ce devis | Statut **Approuvé** et commentaire **Remise de 12 % acceptée** |
+| **Devis test - Refus 15 %**, déjà refusé, soumis de nouveau après l’activation de la protection | Nouvelle demande reçue, statut **Refusé** et nouveau commentaire enregistré |
+| Configuration des colonnes et du profil | Trois colonnes protégées, lecture autorisée, modification et création interdites |
+
+### Limite
+
+L’environnement ne contient qu’un seul utilisateur, qui est administrateur. La sécurité des colonnes ne s’applique pas à un administrateur. J’ai donc vérifié la configuration, mais pas la connexion avec un compte commercial.
+
+### Captures
+
+- [01 — Les deux rôles créés](captures/phase-8/01-roles-crees.png)
+- [02 — Droits du commercial sur les devis](captures/phase-8/02-role-commercial-quote.png)
+- [03 — Colonne Soumettre à validation](captures/phase-8/03-colonne-soumettre.png)
+- [04 — Flux F04 et son déclencheur](captures/phase-8/04-flux-f04.png)
+- [05 — Soumission du devis](captures/phase-8/05-soumission-devis.png)
+- [06 — Exécution de F04](captures/phase-8/06-execution-f04.png)
+- [07 — Devis en cours de validation](captures/phase-8/07-devis-en-cours.png)
+- [08 — Devis approuvé](captures/phase-8/08-devis-approuve.png)
+- [09 — Sécurité activée sur la colonne](captures/phase-8/09-securite-colonne.png)
+- [10 — Profil de sécurité des colonnes](captures/phase-8/10-profil-securite-colonnes.png)
+- [11 — Équipe associée au profil](captures/phase-8/11-profil-equipe.png)
+- [12 — Rôles autorisés dans l’application](captures/phase-8/12-application-roles.png)
+- [13 — Nouvelle soumission d’un devis refusé](captures/phase-8/13-nouvelle-soumission.png)
+
+### Prochaine étape
+
+Tester la transformation d’un devis accepté en commande, l’affichage sur mobile et l’export de la solution.

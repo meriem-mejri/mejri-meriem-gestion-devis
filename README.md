@@ -2,7 +2,7 @@
 
 Projet individuel du module **ERP (IGL5)**, réalisé par **Meriem Mejri**.
 
-> **Projet en cours.** Les trois flux Power Automate (approbation, notification et relance) et l'application model-driven sont terminés et testés. Voir [État d'avancement](#état-davancement).
+> **Projet en cours.** Les quatre flux Power Automate (approbation, notification, relance et soumission) et l'application model-driven sont terminés et testés. Les rôles de sécurité sont configurés. Voir [État d'avancement](#état-davancement).
 
 ## Sommaire
 
@@ -47,19 +47,22 @@ flowchart LR
     end
 
     subgraph DV["Dataverse"]
-        Q[("Table Quote<br/>+ 4 colonnes ajoutées")]
+        Q[("Table Quote<br/>+ 5 colonnes ajoutées")]
     end
 
     subgraph FL["Power Automate"]
         F01["F01<br/>Approbation des remises"]
         F02["F02<br/>Notification du commercial"]
         F03["F03<br/>Relance quotidienne"]
+        F04["F04<br/>Soumission du devis"]
     end
 
     C --> SH
     C --> APP
     SH <--> Q
     APP <--> Q
+    Q -- "Soumettre à validation : Oui" --> F04
+    F04 -- "statut Soumis" --> Q
     Q -- "statut Soumis" --> F01
     F01 -- "demande d'approbation" --> R
     R -- "décision et commentaire" --> F01
@@ -81,8 +84,9 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que Dynamic
 | F01 – Approbation des remises, avec gestion des erreurs | Terminé et testé |
 | F02 – Notification du commercial, avec gestion des erreurs | Terminé et testé |
 | F03 – Relance quotidienne après 5 jours sans réponse, avec gestion des erreurs | Terminé et testé |
+| F04 – Soumission du devis par le commercial | Terminé et testé |
 | Application model-driven : tableau de bord, devis, commandes, clients et produits | Terminé et testé |
-| Rôles de sécurité Dataverse | À faire |
+| Rôles de sécurité et protection des colonnes de décision | Configuré, non testé avec un second compte |
 | Analyse des besoins, cahier des charges et diagrammes | Terminé |
 | Guide utilisateur et documentation technique | À faire |
 | Rapport et présentation | À faire |
@@ -109,13 +113,15 @@ Le détail de chaque étape est consigné dans le [journal du projet](docs/journ
 
 ## Comptes et rôles de démonstration
 
-| Rôle | Responsabilités |
-|---|---|
-| **Commercial** | Crée le devis, saisit la remise, soumet le devis et le corrige en cas de refus. |
-| **Responsable commercial** | Reçoit la demande d'approbation, approuve ou refuse et ajoute un commentaire. |
-| **Administrateur du flux** | Reçoit l'alerte en cas d'échec d'un flux. |
+| Rôle | Responsabilités | Rôle de sécurité Dataverse |
+|---|---|---|
+| **Commercial** | Crée le devis, saisit la remise, soumet le devis et le corrige en cas de refus. | **Commercial - Gestion des devis** : accès à ses propres devis |
+| **Responsable commercial** | Reçoit la demande d'approbation, approuve ou refuse et ajoute un commentaire. | **Responsable commercial - Gestion des devis** : lecture de tous les devis |
+| **Administrateur du flux** | Reçoit l'alerte en cas d'échec d'un flux. | **System Administrator** |
 
-Les rôles sont simulés avec des adresses de test. Aucun mot de passe n'est publié dans ce dépôt.
+Le statut, le commentaire de décision et la remise soumise sont protégés par la sécurité au niveau des colonnes : les deux rôles peuvent les lire, mais seuls les flux les modifient.
+
+L'environnement ne contient qu'un seul utilisateur, qui est administrateur. Les acteurs sont donc simulés avec des adresses de test, et les rôles n'ont pas été testés avec un second compte. Aucun mot de passe n'est publié dans ce dépôt.
 
 ## Captures d'écran
 
@@ -141,6 +147,7 @@ Les rôles sont simulés avec des adresses de test. Aucun mot de passe n'est pub
 | 5 | Flux F02 et tests | [phase-5](docs/captures/phase-5/) |
 | 6 | Date d'envoi, flux F03 et tests | [phase-6](docs/captures/phase-6/) |
 | 7 | Application model-driven, vues et tableau de bord | [phase-7](docs/captures/phase-7/) |
+| 8 | Rôles de sécurité, flux F04 et protection des colonnes | [phase-8](docs/captures/phase-8/) |
 
 ## Structure du dépôt
 
