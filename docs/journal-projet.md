@@ -512,3 +512,18 @@ J’ai ouvert **Gestion des devis** sur mon téléphone, dans l’application **
 ### Prochaine étape
 
 Rédiger le guide utilisateur et la documentation technique.
+
+## 13 décembre 2026 — Phase 10 · Documentation
+
+### Travail réalisé
+
+- **[Guide utilisateur](guide-utilisateur.md)** : les étapes à suivre pour le commercial et le responsable, avec des captures.
+- **[Documentation technique](documentation-technique.md)** : contenu de la solution, colonnes, flux, sécurité, maintenance et dépannage.
+
+### Limites identifiées
+
+En rédigeant la documentation, j’ai relevé deux règles que le système ne bloque pas encore : un commercial peut activer un devis non validé, et il peut modifier la remise après l’approbation. Ces limites et les évolutions possibles sont décrites dans la documentation technique.
+
+### Prochaine étape
+
+Rédiger le rapport, puis préparer la soutenance.
