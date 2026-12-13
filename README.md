@@ -90,7 +90,7 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que Dynamic
 | Transformation du devis en commande | Testé |
 | Export de la solution | Terminé, import non testé |
 | Analyse des besoins, cahier des charges et diagrammes | Terminé |
-| Guide utilisateur et documentation technique | À faire |
+| [Guide utilisateur](docs/guide-utilisateur.md) et [documentation technique](docs/documentation-technique.md) | Terminé |
 | Rapport et présentation | À faire |
 
 Le détail de chaque étape est consigné dans le [journal du projet](docs/journal-projet.md). Les résultats et les données utilisées sont dans [Tests et jeu de données](docs/tests.md).
