@@ -25,7 +25,7 @@ Réaliser une solution de gestion des devis avec validation des remises, basée 
 
 | N° | Exigence | Outil | État |
 |---|---|---|---|
-| EF1 | Créer, consulter, modifier et supprimer un devis | Dynamics 365 Sales, Power Apps | Standard dans Sales Hub, application à faire |
+| EF1 | Créer, consulter, modifier et supprimer un devis | Dynamics 365 Sales, Power Apps | Terminé |
 | EF2 | Soumettre un devis à validation | Formulaire de devis | Terminé |
 | EF3 | Comparer la remise au seuil de 10 % | F01 | Terminé |
 | EF4 | Approuver ou refuser une remise avec un commentaire | F01, Approvals | Terminé |
@@ -41,7 +41,7 @@ Réaliser une solution de gestion des devis avec validation des remises, basée 
 | N° | Exigence | État |
 |---|---|---|
 | ET1 | Regrouper les composants dans une solution Power Platform | En cours |
-| ET2 | Proposer une application model-driven d'au moins 4 écrans, utilisable sur mobile ou tablette | À faire |
+| ET2 | Proposer une application model-driven d'au moins 4 écrans, utilisable sur mobile ou tablette | Terminé, affichage mobile à tester |
 | ET3 | Réaliser trois flux : approbation, notification et flux planifié | Terminé |
 | ET4 | Gérer les erreurs des flux avec Try, Catch et **Run after** | Terminé |
 | ET5 | Utiliser des conditions, des boucles et des variables | Terminé |

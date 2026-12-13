@@ -1,6 +1,6 @@
 # Modélisation
 
-Les diagrammes décrivent le processus cible. L'application et les rôles de sécurité sont encore à réaliser.
+Les diagrammes décrivent le processus cible. Les rôles de sécurité sont encore à réaliser.
 
 ## 1. Cas d'utilisation
 
