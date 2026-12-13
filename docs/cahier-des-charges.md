@@ -32,7 +32,7 @@ Réaliser une solution de gestion des devis avec validation des remises, basée 
 | EF5 | Enregistrer la décision sur le devis | F01, Dataverse | Terminé |
 | EF6 | Informer le commercial de la décision | F02 | Terminé |
 | EF7 | Relancer les devis sans réponse après 5 jours | F03 | Terminé |
-| EF8 | Transformer un devis accepté en commande | Dynamics 365 Sales | Fonction standard, à tester |
+| EF8 | Transformer un devis accepté en commande | Dynamics 365 Sales | Terminé, fonction standard testée |
 | EF9 | Adapter l'affichage et les droits au rôle de l'utilisateur | Power Apps, Dataverse | Droits configurés, non testés avec un second compte |
 | EF10 | Empêcher le commercial de modifier lui-même la décision | Dataverse, sécurité des colonnes | Configuré, non testé avec un second compte |
 
@@ -40,8 +40,8 @@ Réaliser une solution de gestion des devis avec validation des remises, basée 
 
 | N° | Exigence | État |
 |---|---|---|
-| ET1 | Regrouper les composants dans une solution Power Platform | En cours |
-| ET2 | Proposer une application model-driven d'au moins 4 écrans, utilisable sur mobile ou tablette | Terminé, affichage mobile à tester |
+| ET1 | Regrouper les composants dans une solution Power Platform | Terminé |
+| ET2 | Proposer une application model-driven d'au moins 4 écrans, utilisable sur mobile ou tablette | Terminé, affichage mobile testé |
 | ET3 | Réaliser au moins trois flux : approbation, notification et flux planifié | Terminé, avec un quatrième flux de soumission |
 | ET4 | Gérer les erreurs des flux avec Try, Catch et **Run after** | Terminé pour F01, F02 et F03 |
 | ET5 | Utiliser des conditions, des boucles et des variables | Terminé |
@@ -67,7 +67,7 @@ Réaliser une solution de gestion des devis avec validation des remises, basée 
 | CA5 | Approuver ou refuser un devis | Le commercial reçoit un e-mail avec la décision | Vérifié |
 | CA6 | Laisser un devis envoyé sans réponse pendant 5 jours | Une relance est envoyée | Vérifié |
 | CA7 | Se connecter avec chaque rôle | Les droits et l'affichage correspondent au rôle | Configuration vérifiée, connexion avec chaque rôle non testée |
-| CA8 | Accepter un devis | Une commande est créée | À tester |
+| CA8 | Accepter un devis | Une commande est créée | Vérifié |
 
 ## 7. Livrables
 

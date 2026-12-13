@@ -2,7 +2,7 @@
 
 Projet individuel du module **ERP (IGL5)**, réalisé par **Meriem Mejri**.
 
-> **Projet en cours.** Les quatre flux Power Automate (approbation, notification, relance et soumission) et l'application model-driven sont terminés et testés. Les rôles de sécurité sont configurés. Voir [État d'avancement](#état-davancement).
+> **Projet en cours.** Les quatre flux Power Automate (approbation, notification, relance et soumission) et l'application model-driven sont terminés et testés. Les rôles de sécurité sont configurés, et le processus est testé du devis à la commande. Voir [État d'avancement](#état-davancement).
 
 ## Sommaire
 
@@ -85,17 +85,21 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que Dynamic
 | F02 – Notification du commercial, avec gestion des erreurs | Terminé et testé |
 | F03 – Relance quotidienne après 5 jours sans réponse, avec gestion des erreurs | Terminé et testé |
 | F04 – Soumission du devis par le commercial | Terminé et testé |
-| Application model-driven : tableau de bord, devis, commandes, clients et produits | Terminé et testé |
+| Application model-driven : tableau de bord, devis, commandes, clients et produits | Terminé et testé, sur ordinateur et sur mobile |
 | Rôles de sécurité et protection des colonnes de décision | Configuré, non testé avec un second compte |
+| Transformation du devis en commande | Testé |
+| Export de la solution | Terminé, import non testé |
 | Analyse des besoins, cahier des charges et diagrammes | Terminé |
 | Guide utilisateur et documentation technique | À faire |
 | Rapport et présentation | À faire |
 
-Le détail de chaque étape est consigné dans le [journal du projet](docs/journal-projet.md).
+Le détail de chaque étape est consigné dans le [journal du projet](docs/journal-projet.md). Les résultats et les données utilisées sont dans [Tests et jeu de données](docs/tests.md).
 
 ## Installation et import
 
-> La solution exportée sera ajoutée dans [powerapps/](powerapps/). Les étapes ci-dessous seront vérifiées et complétées à ce moment-là.
+Fichier à importer : [GestiondesdevisValidationdesremises_1_0_0_1_demo.zip](powerapps/GestiondesdevisValidationdesremises_1_0_0_1_demo.zip). Cette solution non managée contient l'application, les flux, les colonnes, les vues, le tableau de bord et les rôles.
+
+> Les adresses e-mail des flux ont été remplacées par `demo@example.com`. L'import n'a pas été testé dans un autre environnement.
 
 **Prérequis**
 
@@ -109,7 +113,9 @@ Le détail de chaque étape est consigné dans le [journal du projet](docs/journ
 2. Ouvrir **Solutions → Import solution** et choisir le fichier `.zip` de la solution.
 3. Créer ou sélectionner les connexions demandées.
 4. Publier les personnalisations.
-5. Ouvrir chaque flux, remplacer les adresses e-mail de test, puis activer le flux.
+5. Ouvrir F01, F02 et F03, remplacer `demo@example.com` par des adresses réelles, puis activer les quatre flux.
+6. Attribuer aux utilisateurs les rôles **Commercial - Gestion des devis** et **Responsable commercial - Gestion des devis**.
+7. Dans le profil de sécurité des colonnes **Lecture des décisions - Gestion des devis**, ajouter l'équipe ou les utilisateurs concernés.
 
 ## Comptes et rôles de démonstration
 
@@ -148,6 +154,7 @@ L'environnement ne contient qu'un seul utilisateur, qui est administrateur. Les 
 | 6 | Date d'envoi, flux F03 et tests | [phase-6](docs/captures/phase-6/) |
 | 7 | Application model-driven, vues et tableau de bord | [phase-7](docs/captures/phase-7/) |
 | 8 | Rôles de sécurité, flux F04 et protection des colonnes | [phase-8](docs/captures/phase-8/) |
+| 9 | Commande, test du processus complet et export | [phase-9](docs/captures/phase-9/) |
 
 ## Structure du dépôt
 
