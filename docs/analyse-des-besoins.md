@@ -34,7 +34,7 @@ Sans circuit de validation :
 ## 5. Processus
 
 1. Le commercial crée un devis au statut d'approbation **Brouillon**.
-2. Il ajoute les produits, saisit la remise et passe le devis au statut **Soumis**.
+2. Il ajoute les produits, saisit la remise et demande la validation. Le devis passe au statut **Soumis**.
 3. Le système compare la remise au seuil de 10 %.
    - Jusqu'à 10 % inclus, le devis passe à **Validation non requise**.
    - Au-delà de 10 %, il passe à **En cours** et le responsable reçoit une demande.
