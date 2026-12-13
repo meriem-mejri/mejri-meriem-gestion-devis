@@ -343,3 +343,57 @@ Après le test d’échec, j’ai rétabli l’identifiant d’origine et enregi
 ### Prochaine étape
 
 Créer l’application **model-driven** de gestion des devis dans Power Apps.
+
+## 13 décembre 2026 — Phase 7 · Application model-driven
+
+### Travail réalisé
+
+**Application Gestion des devis**
+
+J’ai créé l’application **model-driven** **Gestion des devis** dans la solution du projet. Elle contient cinq pages : **Tableau de bord**, **Devis**, **Commandes**, **Clients** et **Produits**. J’ai aussi ajouté les flux **F02** et **F03** à la solution, qui regroupe maintenant les trois flux.
+
+**Vues par statut d’approbation**
+
+| Vue | Statuts affichés |
+|---|---|
+| **Devis en préparation** | Brouillon |
+| **Devis en attente de validation** | Soumis, En cours |
+| **Devis validés** | Approuvé, Validation non requise |
+| **Devis refusés** | Refusé |
+
+Une vue enregistre des colonnes et un filtre. Elle ne copie pas les données, qui restent dans Dataverse.
+
+**Graphique et tableau de bord**
+
+Le graphique **Devis par statut d’approbation** compte les devis de chaque statut. Je l’ai placé dans le tableau de bord **Suivi des devis**, avec les listes des devis en attente, refusés et validés. Ce tableau de bord est l’état utile au métier : le responsable y voit les devis qui attendent sa décision.
+
+### Difficultés rencontrées
+
+- **Publication bloquée** : une mise à jour de Microsoft était en cours d’installation dans l’environnement. L’enregistrement de l’application a fonctionné après la fin de cette mise à jour.
+- **Éditeur de tableau de bord vide** : les emplacements des composants n’apparaissaient pas dans Chrome. La cause probable est la suppression de la technologie XSLT dans les versions récentes de Chrome. L’éditeur a fonctionné dans Firefox.
+
+### Tests vérifiés
+
+| Cas | Résultat |
+|---|---|
+| Ouverture du tableau de bord | Un devis Approuvé, un Refusé et un Validation non requise ; liste des devis en attente vide |
+| Création du devis **Devis test - Application** | Devis enregistré avec le statut **Brouillon** |
+| Modification de son nom | Nouveau nom enregistré |
+| Suppression de ce devis | Devis supprimé, les trois autres devis sont conservés |
+
+### Captures
+
+- [01 — Concepteur de l’application](captures/phase-7/01-concepteur-application.png)
+- [02 — Écran des devis](captures/phase-7/02-ecran-devis.png)
+- [03 — Solution avec les trois flux](captures/phase-7/03-solution-trois-flux.png)
+- [04 — Vue Devis validés et son filtre](captures/phase-7/04-vue-devis-valides.png)
+- [05 — Liste des vues](captures/phase-7/05-liste-des-vues.png)
+- [06 — Graphique par statut d’approbation](captures/phase-7/06-graphique-statut.png)
+- [07 — Tableau de bord Suivi des devis](captures/phase-7/07-tableau-de-bord.png)
+- [08 — Création d’un devis](captures/phase-7/08-creation-devis.png)
+- [09 — Modification du devis](captures/phase-7/09-modification-devis.png)
+- [10 — Confirmation de la suppression](captures/phase-7/10-suppression-devis.png)
+
+### Prochaine étape
+
+Créer les **rôles de sécurité** du commercial et du responsable commercial, et empêcher le commercial de modifier lui-même la décision.

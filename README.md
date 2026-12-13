@@ -2,7 +2,7 @@
 
 Projet individuel du module **ERP (IGL5)**, réalisé par **Meriem Mejri**.
 
-> **Projet en cours.** Les trois flux Power Automate (approbation, notification et relance) sont terminés et testés. Voir [État d'avancement](#état-davancement).
+> **Projet en cours.** Les trois flux Power Automate (approbation, notification et relance) et l'application model-driven sont terminés et testés. Voir [État d'avancement](#état-davancement).
 
 ## Sommaire
 
@@ -43,7 +43,7 @@ flowchart LR
     end
 
     subgraph PA["Power Apps"]
-        APP["Application model-driven<br/>(à venir)"]
+        APP["Application model-driven<br/>Gestion des devis"]
     end
 
     subgraph DV["Dataverse"]
@@ -81,7 +81,7 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que Dynamic
 | F01 – Approbation des remises, avec gestion des erreurs | Terminé et testé |
 | F02 – Notification du commercial, avec gestion des erreurs | Terminé et testé |
 | F03 – Relance quotidienne après 5 jours sans réponse, avec gestion des erreurs | Terminé et testé |
-| Application model-driven (4 écrans minimum) | À faire |
+| Application model-driven : tableau de bord, devis, commandes, clients et produits | Terminé et testé |
 | Rôles de sécurité Dataverse | À faire |
 | Analyse des besoins, cahier des charges et diagrammes | Terminé |
 | Guide utilisateur et documentation technique | À faire |
@@ -127,6 +127,10 @@ Les rôles sont simulés avec des adresses de test. Aucun mot de passe n'est pub
 
 ![Structure Try et Catch du flux F01](docs/captures/phase-4/03-structure-try-catch.png)
 
+**Tableau de bord de l'application**
+
+![Tableau de bord Suivi des devis avec le graphique et les listes par statut](docs/captures/phase-7/07-tableau-de-bord.png)
+
 | Phase | Contenu | Captures |
 |---|---|---|
 | 0 | Environnement et solution | [phase-0](docs/captures/phase-0/) |
@@ -136,6 +140,7 @@ Les rôles sont simulés avec des adresses de test. Aucun mot de passe n'est pub
 | 4 | Gestion des erreurs et variable de seuil | [phase-4](docs/captures/phase-4/) |
 | 5 | Flux F02 et tests | [phase-5](docs/captures/phase-5/) |
 | 6 | Date d'envoi, flux F03 et tests | [phase-6](docs/captures/phase-6/) |
+| 7 | Application model-driven, vues et tableau de bord | [phase-7](docs/captures/phase-7/) |
 
 ## Structure du dépôt
 
