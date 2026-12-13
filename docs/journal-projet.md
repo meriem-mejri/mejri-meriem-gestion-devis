@@ -538,3 +538,13 @@ Rédiger le rapport, puis préparer la soutenance.
 ### Prochaine étape
 
 Préparer la présentation, la vidéo de démonstration et la soutenance.
+
+## 14 décembre 2026 — Phase 12 · Soutenance
+
+### Travail réalisé
+
+- **[Présentation](../presentation/Presentation-Gestion-des-devis.pdf)** : 12 diapositives sur le besoin, la solution, la démonstration, les tests et les limites. La [version PowerPoint](../presentation/Presentation-Gestion-des-devis.pptx) contient aussi mes notes.
+
+### Prochaine étape
+
+Enregistrer la vidéo de démonstration et répéter la soutenance.
