@@ -38,7 +38,14 @@ C'est l'état utile au métier. Il contient :
 - La section **Discount Approval** est publiée sur le formulaire principal du devis.
 - Les rôles **Commercial - Gestion des devis** et **Responsable commercial - Gestion des devis** sont créés. Le premier limite l'accès aux devis de l'utilisateur, le second permet de lire tous les devis. L'application est partagée avec ces deux rôles.
 - **Approval Status**, **Submitted Discount (%)** et **Approval Comments** sont en lecture seule sur le formulaire. Le commercial utilise **Submit for approval** pour soumettre son devis.
-- Le test avec un second compte, le test sur mobile et l'export de la solution (`.zip`) restent à réaliser.
+- L'application a été testée sur téléphone, dans l'application mobile **Power Apps**. L'environnement étant un essai, il faut activer **Show non-production apps** dans les paramètres pour la voir.
+- Les rôles n'ont pas été testés avec un second compte.
+
+## Solution exportée
+
+Le fichier [GestiondesdevisValidationdesremises_1_0_0_1_demo.zip](GestiondesdevisValidationdesremises_1_0_0_1_demo.zip) contient la version **1.0.0.1** de la solution, au format **non managé**. Ce format permet de modifier les composants après l'import.
+
+Les adresses e-mail de test ont été remplacées par `demo@example.com` dans F01, F02 et F03. Les étapes d'import sont décrites dans le [README principal](../README.md#installation-et-import).
 
 ## Modifier le tableau de bord
 
