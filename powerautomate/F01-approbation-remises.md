@@ -16,6 +16,8 @@ Connecteur **Microsoft Dataverse**, déclencheur **When a row is added, modified
 | Select columns | `erp_statutdapprobation` |
 | Filter rows | `erp_statutdapprobation eq 789310001` (Soumis) |
 
+Le statut Soumis est enregistré par le flux [F04 - Soumission du devis](F04-soumission-devis.md), à la demande du commercial.
+
 Grâce à ce filtre, le flux ne réagit pas à ses propres mises à jour du statut.
 
 ## Déroulement

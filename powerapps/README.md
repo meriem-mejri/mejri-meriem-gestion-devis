@@ -36,7 +36,9 @@ C'est l'état utile au métier. Il contient :
 
 - L'application est publiée. La création, la modification et la suppression d'un devis ont été testées.
 - La section **Discount Approval** est publiée sur le formulaire principal du devis.
-- L'affichage selon le rôle, le test sur mobile et l'export de la solution (`.zip`) restent à réaliser.
+- Les rôles **Commercial - Gestion des devis** et **Responsable commercial - Gestion des devis** sont créés. Le premier limite l'accès aux devis de l'utilisateur, le second permet de lire tous les devis. L'application est partagée avec ces deux rôles.
+- **Approval Status**, **Submitted Discount (%)** et **Approval Comments** sont en lecture seule sur le formulaire. Le commercial utilise **Submit for approval** pour soumettre son devis.
+- Le test avec un second compte, le test sur mobile et l'export de la solution (`.zip`) restent à réaliser.
 
 ## Modifier le tableau de bord
 
