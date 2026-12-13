@@ -7,10 +7,10 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que NAV n'e
 | Données de base | Compte client fictif et devis de test dans Sales Hub | Terminé |
 | Séries de numéros | Numérotation automatique des devis (`QUO-…`) | Standard |
 | Configuration | Solution **Gestion des devis - Validation des remises** | Terminé |
-| Objets personnalisés | Quatre colonnes ajoutées à la table Quote, formulaire modifié, application model-driven | En cours |
+| Objets personnalisés | Quatre colonnes ajoutées à la table Quote, formulaire modifié, quatre vues, application model-driven | Terminé |
 | Rôles et permissions | Rôles de sécurité Dataverse | À faire |
 | Web Services (OData ou SOAP) | Connecteur Microsoft Dataverse, utilisé par Power Automate | Terminé |
-| État (Report) | À définir | À faire |
+| État (Report) | Tableau de bord **Suivi des devis** : graphique des devis par statut et listes de suivi | Terminé |
 
 ## Colonnes ajoutées à la table Quote
 
