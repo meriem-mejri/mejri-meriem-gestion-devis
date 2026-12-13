@@ -8,7 +8,7 @@
 
 ## État actuel
 
-- La solution contient la table **Quote** et ses trois colonnes d'approbation.
+- La solution contient la table **Quote** et ses quatre colonnes ajoutées.
 - La section **Discount Approval** est publiée sur le formulaire principal du devis.
 - L'application model-driven et l'export de la solution restent à réaliser.
 

@@ -7,9 +7,9 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que NAV n'e
 | Données de base | Compte client fictif et devis de test dans Sales Hub | Terminé |
 | Séries de numéros | Numérotation automatique des devis (`QUO-…`) | Standard |
 | Configuration | Solution **Gestion des devis - Validation des remises** | Terminé |
-| Objets personnalisés | Trois colonnes ajoutées à la table Quote, formulaire modifié, application model-driven | En cours |
+| Objets personnalisés | Quatre colonnes ajoutées à la table Quote, formulaire modifié, application model-driven | En cours |
 | Rôles et permissions | Rôles de sécurité Dataverse | À faire |
-| Web Services (OData ou SOAP) | Connecteur Microsoft Dataverse, utilisé par Power Automate | Terminé pour F01 et F02 |
+| Web Services (OData ou SOAP) | Connecteur Microsoft Dataverse, utilisé par Power Automate | Terminé |
 | État (Report) | À définir | À faire |
 
 ## Colonnes ajoutées à la table Quote
@@ -19,6 +19,7 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que NAV n'e
 | Statut d'approbation (`erp_statutdapprobation`) | Choix | Suit la validation interne de la remise |
 | Commentaire de décision | Texte multiligne | Enregistre le commentaire du responsable |
 | Remise soumise (%) | Décimal, de 0 à 100 | Conserve le taux au moment de la soumission |
+| Date d'envoi (`erp_dateenvoi`) | Date | Sert à calculer le délai de relance |
 
 ## Valeurs du statut d'approbation
 

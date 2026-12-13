@@ -297,3 +297,49 @@ Pour le test d’échec, j’ai remplacé temporairement l’identifiant de **Li
 ### Prochaine étape
 
 Créer le flux planifié **F03 - Relance quotidienne** pour les devis sans réponse après 5 jours.
+
+## 13 décembre 2026 — Phase 6 · Flux de relance F03
+
+### Travail réalisé
+
+**Colonne Date d’envoi**
+
+J’ai ajouté la colonne **Date d’envoi** (`erp_dateenvoi`, date seule) à la table **Quote**, puis au formulaire de devis sous le libellé **Sent Date**. Le commercial la renseigne avant d’activer le devis. Les dates standard ne convenaient pas : **Created On** correspond au début de la préparation du devis et **Modified On** change à chaque modification.
+
+**Flux F03 - Relance quotidienne**
+
+- **Recurrence** : exécution tous les jours à 8 h 00, heure de Tunis.
+- **varDateLimite** : date du jour moins 5 jours.
+- **ListerDevis** : recherche des devis actifs dont la date d’envoi est antérieure ou égale à cette limite.
+- **PourChaqueDevis** : boucle qui lit le propriétaire de chaque devis et lui envoie un e-mail de relance.
+- **Try et Catch** : même gestion des erreurs que dans F01 et F02, avec le code **F03_ECHEC**.
+
+### Difficulté rencontrée
+
+Lors de la première version, Power Automate a ajouté automatiquement plusieurs boucles **For each** imbriquées lorsque j’ai inséré les champs des devis. Chaque relance aurait été envoyée plusieurs fois. J’ai supprimé ces boucles et reconstruit une boucle unique, en utilisant des expressions `items('PourChaqueDevis')`.
+
+### Tests vérifiés
+
+| Cas | Résultat |
+|---|---|
+| **Devis démo - 10 ordinateurs**, actif, envoyé le 7 décembre | Un e-mail de relance reçu, avec la date d’envoi et le total de **8 500 TND** |
+| **Devis test - Seuil 10 %**, actif, envoyé le jour même | Aucune relance : la boucle n’a traité qu’un seul devis |
+| Identifiant du commercial volontairement invalide | Try en erreur, Catch exécuté, e-mail d’échec reçu et exécution au statut **Failed** |
+
+Après le test d’échec, j’ai rétabli l’identifiant d’origine et enregistré le flux.
+
+### Captures
+
+- [01 — Colonne Date d’envoi](captures/phase-6/01-colonne-date-envoi.png)
+- [02 — Champ Sent Date sur le formulaire](captures/phase-6/02-formulaire-date-envoi.png)
+- [03 — Planification quotidienne](captures/phase-6/03-recurrence-f03.png)
+- [04 — Structure complète du flux](captures/phase-6/04-structure-f03.png)
+- [05 — Devis actif avec sa date d’envoi](captures/phase-6/05-devis-active.png)
+- [06 — Exécution réussie](captures/phase-6/06-execution-relance.png)
+- [07 — E-mail de relance](captures/phase-6/07-email-relance.png)
+- [08 — Échec traité par Catch](captures/phase-6/08-execution-echec-catch.png)
+- [09 — E-mail de notification d’échec](captures/phase-6/09-email-echec.png)
+
+### Prochaine étape
+
+Créer l’application **model-driven** de gestion des devis dans Power Apps.
