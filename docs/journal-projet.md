@@ -527,3 +527,14 @@ En rédigeant la documentation, j’ai relevé deux règles que le système ne b
 ### Prochaine étape
 
 Rédiger le rapport, puis préparer la soutenance.
+
+## 13 décembre 2026 — Phase 11 · Rapport
+
+### Travail réalisé
+
+- **[Rapport](../rapport/Rapport-Gestion-des-devis.pdf)** : analyse du besoin, modélisation, architecture, réalisation, tests, limites et gestion du projet. La [version Word](../rapport/Rapport-Gestion-des-devis.docx) est aussi dans le dépôt.
+- **Diagramme d’activité** : je l’ai séparé en deux figures dans le rapport, de la création à la validation, puis de l’envoi à la commande. Il est ainsi plus lisible sur une page.
+
+### Prochaine étape
+
+Préparer la présentation, la vidéo de démonstration et la soutenance.
