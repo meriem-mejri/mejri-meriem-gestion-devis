@@ -463,3 +463,52 @@ L’environnement ne contient qu’un seul utilisateur, qui est administrateur. 
 ### Prochaine étape
 
 Tester la transformation d’un devis accepté en commande, l’affichage sur mobile et l’export de la solution.
+
+## 13 décembre 2026 — Phase 9 · Commande, tests et export
+
+### Travail réalisé
+
+**Du devis à la commande**
+
+J’ai terminé le processus avec **Devis test - Commande**. J’ai renseigné la date d’envoi, activé le devis, puis utilisé **Create Order** pour enregistrer l’accord du client. La commande reprend le client, le produit et la remise de **12 %**, pour un total de **8 800 TND**. Le devis est passé à l’état **Won**.
+
+**Export de la solution**
+
+J’ai exporté la version **1.0.0.1** de la solution au format non managé. Dans le fichier publié sur GitHub, mes adresses e-mail de test sont remplacées par `demo@example.com`.
+
+**Jeu de données et résultats**
+
+Les données fictives et les résultats des tests sont regroupés dans [Tests et jeu de données](tests.md).
+
+**Test sur mobile**
+
+J’ai ouvert **Gestion des devis** sur mon téléphone, dans l’application **Power Apps**. Le menu, le tableau de bord et le formulaire de devis s’adaptent à l’écran.
+
+### Difficultés rencontrées
+
+- **Application absente du téléphone** : l’application mobile n’affiche par défaut que les environnements de production. J’ai activé l’option **Show non-production apps**.
+- **Vues absentes de la solution** : avant l’export, une seule des quatre vues faisait partie de la solution. Les trois autres fonctionnaient dans l’application, mais elles auraient été absentes du fichier exporté. Je les ai ajoutées à la solution. J’ai aussi retiré une référence de connexion Excel qu’aucun flux n’utilisait.
+
+### Tests vérifiés
+
+| Cas | Résultat |
+|---|---|
+| Activation de **Devis test - Commande** | Devis actif, en lecture seule |
+| Création de la commande | Commande liée au devis, total de **8 800 TND** |
+| Ouverture de l’application sur téléphone | Menu, tableau de bord et devis lisibles |
+| Contrôle de la solution avant l’export | Quatre vues présentes, aucune dépendance manquante signalée par Dataverse |
+
+### Captures
+
+- [01 — Devis activé](captures/phase-9/01-devis-active.png)
+- [02 — Création de la commande](captures/phase-9/02-creation-commande.png)
+- [03 — Commande créée](captures/phase-9/03-commande-creee.png)
+- [04 — Les quatre vues dans la solution](captures/phase-9/04-vues-solution.png)
+- [05 — Tableau de bord sur mobile](captures/phase-9/05-mobile-tableau-de-bord.jpeg)
+- [06 — Devis sur mobile](captures/phase-9/06-mobile-devis.jpeg)
+- [07 — Export de la solution](captures/phase-9/07-export-solution.png)
+- [08 — Menu sur mobile](captures/phase-9/08-mobile-menu.jpeg)
+
+### Prochaine étape
+
+Rédiger le guide utilisateur et la documentation technique.
