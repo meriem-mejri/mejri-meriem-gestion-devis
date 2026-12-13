@@ -41,6 +41,22 @@ C'est l'état utile au métier. Il contient :
 - L'application a été testée sur téléphone, dans l'application mobile **Power Apps**. L'environnement étant un essai, il faut activer **Show non-production apps** dans les paramètres pour la voir.
 - Les rôles n'ont pas été testés avec un second compte.
 
+## Affichage selon l'utilisateur
+
+L'application est ouverte aux deux rôles, mais Dataverse adapte les données et les droits à l'utilisateur connecté.
+
+| Élément | Commercial | Responsable commercial |
+|---|---|---|
+| Listes de devis et tableau de bord | Ses propres devis | Tous les devis |
+| Modification et suppression d'un devis | Ses propres devis | Devis de son unité |
+| Statut, commentaire et remise soumise | Lecture seule | Lecture seule |
+
+Ces règles sont configurées dans les rôles de sécurité. Elles n'ont pas été vérifiées avec un second compte. Les deux rôles voient les mêmes pages : aucune page n'est masquée selon le rôle.
+
+## Formules et variables
+
+Une application model-driven n'utilise pas de contrôles Canvas à nommer ni de formules d'écran. Les règles et les variables sont dans Power Automate, avec des noms explicites comme `varSeuilRemise` et `varMessage`.
+
 ## Solution exportée
 
 Le fichier [GestiondesdevisValidationdesremises_1_0_0_1_demo.zip](GestiondesdevisValidationdesremises_1_0_0_1_demo.zip) contient la version **1.0.0.1** de la solution, au format **non managé**. Ce format permet de modifier les composants après l'import.

@@ -129,7 +129,7 @@ Fichier à importer : [GestiondesdevisValidationdesremises_1_0_0_1_demo.zip](pow
 
 Le statut, le commentaire de décision et la remise soumise sont protégés par la sécurité au niveau des colonnes : les deux rôles peuvent les lire, mais seuls les flux les modifient.
 
-L'environnement ne contient qu'un seul utilisateur, qui est administrateur. Les acteurs sont donc simulés avec des adresses de test, et les rôles n'ont pas été testés avec un second compte. Aucun mot de passe n'est publié dans ce dépôt.
+L'environnement ne contient qu'un seul utilisateur, qui est administrateur. Mon compte universitaire ne me permet pas d'en créer d'autres. Les acteurs sont donc simulés avec des adresses de test, et les rôles n'ont pas été testés avec un second compte. Aucun mot de passe n'est publié dans ce dépôt.
 
 ## Captures d'écran
 
@@ -182,4 +182,4 @@ L'environnement ne contient qu'un seul utilisateur, qui est administrateur. Les 
 - [Microsoft Learn – Connecteur Microsoft Dataverse](https://learn.microsoft.com/connectors/commondataserviceforapps/)
 - [Microsoft Learn – Approbations dans Power Automate](https://learn.microsoft.com/power-automate/get-started-approvals)
 - [Microsoft Learn – Table Quote](https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/quote)
-- Assistance à la rédaction et à l'organisation du dépôt : Claude (Anthropic)
+- Assistance à la configuration, à la rédaction et à l'organisation du dépôt : Claude (Anthropic)

@@ -5,7 +5,8 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que NAV n'e
 | Exigence prévue pour NAV | Équivalent dans ce projet | État |
 |---|---|---|
 | Données de base | Compte client fictif et devis de test dans Sales Hub | Terminé |
-| Séries de numéros | Numérotation automatique des devis (`QUO-…`) | Standard |
+| Journaux | Non utilisés : le processus s'arrête à la commande et ne produit pas d'écriture comptable | Hors périmètre |
+| Séries de numéros | Numérotation automatique des devis (`QUO-…`) et des commandes (`ORD-…`) | Standard |
 | Configuration | Solution **Gestion des devis - Validation des remises** | Terminé |
 | Objets personnalisés | Cinq colonnes ajoutées à la table Quote, formulaire modifié, quatre vues, application model-driven | Terminé |
 | Rôles et permissions | Deux rôles de sécurité Dataverse et un profil de sécurité des colonnes | Configuré |
