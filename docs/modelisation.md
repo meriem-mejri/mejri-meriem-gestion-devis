@@ -1,6 +1,6 @@
 # Modélisation
 
-Les diagrammes décrivent le processus cible. Les rôles de sécurité sont encore à réaliser.
+Les diagrammes décrivent le processus cible. Le commercial soumet un devis en choisissant **Soumettre à validation : Oui**. Le flux F04 passe alors le devis au statut Soumis.
 
 ## 1. Cas d'utilisation
 
@@ -119,6 +119,7 @@ erDiagram
         texte commentaire_decision "ajouté"
         decimal remise_soumise "ajouté"
         date date_envoi "ajouté"
+        booleen soumettre_validation "ajouté"
     }
     LIGNE_DEVIS {
         string produit
@@ -135,20 +136,23 @@ erDiagram
 |---|---|---|
 | Compte | Account | Standard |
 | Utilisateur | User | Standard |
-| Devis | Quote | Standard, avec 4 colonnes ajoutées |
+| Devis | Quote | Standard, avec 5 colonnes ajoutées |
 | Ligne de devis | Quote Product | Standard |
 | Commande | Order | Standard |
 
-## 5. Échanges dans F01
+## 5. Échanges dans F04 et F01
 
 ```mermaid
 sequenceDiagram
     actor C as Commercial
     participant D as Dataverse
+    participant S as F04
     participant F as F01
     actor R as Responsable commercial
 
-    C->>D: Statut Soumis
+    C->>D: Soumettre à validation : Oui
+    D->>S: Déclenche le flux
+    S->>D: Statut Soumis, case remise à Non
     D->>F: Déclenche le flux
     F->>D: Lit le devis
     alt Remise de 10 % ou moins
