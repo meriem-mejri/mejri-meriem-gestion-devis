@@ -1,0 +1,43 @@
+createOrReplace
+
+	ref table Devis
+
+		/// Nombre total de devis selon les filtres appliqués.
+		measure 'Nombre de devis' = COUNTROWS(Devis) + 0
+			formatString: 0
+
+		/// Somme des montants totaux des devis, en dinars tunisiens.
+		measure 'Montant total des devis (TND)' = SUM(Devis[Montant total (TND)])
+			formatString: #,##0
+
+		/// Moyenne des pourcentages de remise soumis sur les devis.
+		measure 'Remise moyenne (%)' = AVERAGE(Devis[Remise soumise (%)])
+			formatString: 0.0
+
+		/// Nombre de devis au statut Soumis ou En cours, en attente de la décision du responsable commercial.
+		measure 'Devis en attente d''approbation' = CALCULATE(COUNTROWS(Devis), Devis[Statut d'approbation] IN {"Soumis", "En cours"}) + 0
+			formatString: 0
+
+		/// Part des devis approuvés parmi les devis ayant reçu une décision (approuvés + refusés).
+		measure 'Taux d''approbation' = DIVIDE(CALCULATE(COUNTROWS(Devis), Devis[Statut d'approbation] = "Approuvé"), CALCULATE(COUNTROWS(Devis), Devis[Statut d'approbation] IN {"Approuvé", "Refusé"}))
+			formatString: 0%
+
+		/// Nombre de commandes générées à partir des devis.
+		measure 'Nombre de commandes' = COUNTROWS(Commandes) + 0
+			formatString: 0
+
+		/// Rapport entre le nombre de commandes et le nombre de devis.
+		measure 'Taux de conversion devis-commande' = DIVIDE([Nombre de commandes], [Nombre de devis])
+			formatString: 0%
+
+		/// Somme des montants des commandes, en dinars tunisiens.
+		measure 'Montant des commandes (TND)' = SUM(Commandes[Montant total (TND)])
+			formatString: #,##0
+
+	relationship Devis_Clients
+		fromColumn: Devis.customerid
+		toColumn: Clients.accountid
+
+	relationship Commandes_Devis
+		fromColumn: Commandes.quoteid
+		toColumn: Devis.Quote
