@@ -2,7 +2,7 @@
 
 Projet individuel du module **ERP (IGL5)**, réalisé par **Meriem Mejri**.
 
-> **Projet en cours.** Les quatre flux Power Automate (approbation, notification, relance et soumission) et l'application model-driven sont terminés et testés. Les rôles de sécurité sont configurés, et le processus est testé du devis à la commande. Voir [État d'avancement](#état-davancement).
+> **Projet terminé.** Les quatre flux Power Automate (approbation, notification, relance et soumission) et l'application model-driven sont terminés et testés. Les rôles de sécurité sont configurés, et le processus est testé du devis à la commande. Voir [État d'avancement](#état-davancement).
 
 ## Sommaire
 
@@ -93,7 +93,8 @@ Le sujet prévoyait Microsoft Dynamics NAV. L'enseignant a précisé que Dynamic
 | [Guide utilisateur](docs/guide-utilisateur.md) et [documentation technique](docs/documentation-technique.md) | Terminé |
 | [Rapport](rapport/Rapport-Gestion-des-devis.pdf) | Terminé |
 | [Présentation](presentation/Presentation-Gestion-des-devis.pdf) | Terminé |
-| Vidéo de démonstration | À faire |
+| [Vidéo de démonstration](presentation/Demo-Gestion-des-devis.mp4) | Terminé |
+| [Tableau de bord Power BI](powerbi/README.md) (bonus) | Terminé |
 
 Le détail de chaque étape est consigné dans le [journal du projet](docs/journal-projet.md). Les résultats et les données utilisées sont dans [Tests et jeu de données](docs/tests.md).
 
@@ -166,8 +167,9 @@ L'environnement ne contient qu'un seul utilisateur, qui est administrateur. Mon 
 ├── nav/             Choix de Dynamics 365 et Dataverse à la place de NAV
 ├── powerapps/       Solution exportée et application model-driven
 ├── powerautomate/   Description et export des flux
+├── powerbi/         Tableau de bord Power BI (bonus)
 ├── rapport/         Rapport final (PDF)
-└── presentation/    Support de soutenance
+└── presentation/    Support de soutenance et vidéo de démonstration
 ```
 
 ## Organisation du travail

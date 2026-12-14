@@ -544,7 +544,9 @@ Préparer la présentation, la vidéo de démonstration et la soutenance.
 ### Travail réalisé
 
 - **[Présentation](../presentation/Presentation-Gestion-des-devis.pdf)** : 12 diapositives sur le besoin, la solution, la démonstration, les tests et les limites. La [version PowerPoint](../presentation/Presentation-Gestion-des-devis.pptx) contient aussi mes notes.
+- **[Vidéo de démonstration](../presentation/Demo-Gestion-des-devis.mp4)** : 5 min 29 s, de la soumission du devis à la commande. Elle est sans son, avec des légendes en français. J’ai coupé les temps d’attente des flux et les écrans qui montraient des adresses e-mail.
+- **[Tableau de bord Power BI](../powerbi/README.md)** (bonus) : indicateurs sur les devis, les remises et les commandes, à partir des données de Dataverse.
 
 ### Prochaine étape
 
-Enregistrer la vidéo de démonstration et répéter la soutenance.
+Répéter la soutenance.
